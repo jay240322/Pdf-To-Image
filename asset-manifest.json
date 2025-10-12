@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/Pdf-To-Image/static/css/main.8743ac9b.css",
+    "main.js": "/Pdf-To-Image/static/js/main.673fd145.js",
+    "static/js/453.ce0afaa2.chunk.js": "/Pdf-To-Image/static/js/453.ce0afaa2.chunk.js",
+    "static/media/pdf.worker.min.mjs": "/Pdf-To-Image/static/media/pdf.worker.min.11c0446a8030dc7fe4dd.mjs",
+    "index.html": "/Pdf-To-Image/index.html",
+    "main.8743ac9b.css.map": "/Pdf-To-Image/static/css/main.8743ac9b.css.map",
+    "main.673fd145.js.map": "/Pdf-To-Image/static/js/main.673fd145.js.map",
+    "453.ce0afaa2.chunk.js.map": "/Pdf-To-Image/static/js/453.ce0afaa2.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.8743ac9b.css",
+    "static/js/main.673fd145.js"
+  ]
+}
