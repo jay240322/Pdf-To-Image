@@ -19,13 +19,12 @@ Check it out: [Repo Link](https://github.com/jay240322/Pdf-To-Image)
 ## Getting Started 🚀
 
 Clone the repo and run the project locally:
-
-\`\`\`bash
+ ```bash
 git clone https://github.com/jay240322/Pdf-To-Image.git
 cd Pdf-To-Image
 npm install
 npm start
-\`\`\`
+   ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to use the app.
 
@@ -33,9 +32,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to use the a
 
 ## Build for Production 📦
 
-\`\`\`bash
+ ```bash
 npm run build
-\`\`\`
+   ```
 
 The optimized app will be ready in the \`build\` folder, ready to deploy anywhere!  
 
@@ -52,4 +51,3 @@ The optimized app will be ready in the \`build\` folder, ready to deploy anywher
 No sign-ups, no backend, and **100% fast PDF-to-image conversion** directly in your browser!  
 EOL
 
-echo "✅ README.md created successfully!"
