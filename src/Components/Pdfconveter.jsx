@@ -1,13 +1,11 @@
 import React, { useState, useRef } from 'react';
-import { Document, Page, pdfjs } from 'react-pdf';
+import { GlobalWorkerOptions, getDocument } from 'pdfjs-dist';
+import workerSrc from 'pdfjs-dist/build/pdf.worker.entry.js';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url
-).toString();
 
-const Pdfconveter = () => {
+GlobalWorkerOptions.workerSrc = workerSrc;
+const PdfConverter = () => {
   const [pdfFile, setPdfFile] = useState(null);
   const [pageImages, setPageImages] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -27,10 +25,9 @@ const Pdfconveter = () => {
     setPageImages([]);
   };
 
-  // Handle click on upload area
   const handleUploadClick = () => fileInputRef.current.click();
 
-  // Convert PDF → images
+  // Convert PDF to images
   const convertToImages = async () => {
     if (!pdfFile) {
       setError("No PDF selected!");
@@ -44,7 +41,7 @@ const Pdfconveter = () => {
 
     try {
       const arrayBuffer = await pdfFile.arrayBuffer();
-      const pdfDoc = await pdfjs.getDocument(arrayBuffer).promise;
+      const pdfDoc = await getDocument(arrayBuffer).promise; // ✅ fixed here
       const numPages = pdfDoc.numPages;
 
       setProgress(`Rendering ${numPages} pages...`);
@@ -76,7 +73,7 @@ const Pdfconveter = () => {
     }
   };
 
-  // Download single image
+  // Download a single image
   const downloadImage = (dataUrl, filename) => {
     const link = document.createElement("a");
     link.href = dataUrl;
@@ -110,13 +107,11 @@ const Pdfconveter = () => {
       setLoading(false);
     }
   };
+
   return (
-     <>
-     <div className="app-container">
+    <div className="app-container">
       <div className="heading">
-        <span>
-            Convert Your PDF into Images
-        </span>
+        <span>Convert Your PDF into Images</span>
       </div>
 
       <div className="card">
@@ -138,9 +133,7 @@ const Pdfconveter = () => {
         >
           <span className="upload-label">
             {pdfFile
-              ? `Selected: ${pdfFile.name} (${(pdfFile.size / 1024 / 1024).toFixed(
-                  2
-                )} MB)`
+              ? `Selected: ${pdfFile.name} (${(pdfFile.size / 1024 / 1024).toFixed(2)} MB)`
               : "Click here or drag & drop a PDF file"}
           </span>
           <input
@@ -148,15 +141,14 @@ const Pdfconveter = () => {
             ref={fileInputRef}
             accept="application/pdf"
             onChange={handleFileChange}
+            style={{ display: "none" }}
           />
         </div>
 
         {/* Convert button */}
         <div className="center" style={{ marginTop: "18px" }}>
           <button
-            className={`btn btn-primary ${
-              loading ? "btn-disabled" : ""
-            }`}
+            className={`btn btn-primary ${loading ? "btn-disabled" : ""}`}
             disabled={loading}
             onClick={convertToImages}
           >
@@ -165,20 +157,14 @@ const Pdfconveter = () => {
         </div>
 
         {/* Progress / Error */}
-        {progress && !error && (
-          <div className="status loading center">{progress}</div>
-        )}
+        {progress && !error && <div className="status loading center">{progress}</div>}
         {error && <div className="status error center">{error}</div>}
 
         {/* Images display */}
         {pageImages.length > 0 && (
           <>
             <div className="download-all">
-              <button
-                className="btn btn-success"
-                onClick={downloadAllAsZip}
-                disabled={loading}
-              >
+              <button className="btn btn-success" onClick={downloadAllAsZip} disabled={loading}>
                 Download All as ZIP
               </button>
             </div>
@@ -187,10 +173,7 @@ const Pdfconveter = () => {
               {pageImages.map((img, i) => (
                 <div className="image-wrapper" key={i}>
                   <img src={img.dataUrl} alt={`Page ${i + 1}`} />
-                  <button
-                    className="download-btn"
-                    onClick={() => downloadImage(img.dataUrl, img.filename)}
-                  >
+                  <button className="download-btn" onClick={() => downloadImage(img.dataUrl, img.filename)}>
                     Download Page {i + 1}
                   </button>
                 </div>
@@ -200,8 +183,7 @@ const Pdfconveter = () => {
         )}
       </div>
     </div>
-     </> 
   );
 };
 
-export default Pdfconveter
+export default PdfConverter;
